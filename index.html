@@ -10,14 +10,14 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:var(--k);color:#fff;font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
 header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:linear-gradient(#000c,#0000)}
-header img{height:54px}
+header img{height:54px;width:auto}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--o);color:#111;font-weight:800;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:15px}
 .btn svg{width:20px;height:20px;fill:#111}
 .hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:120px 20px 60px;overflow:hidden;background:#000}
 .hero .bg{position:absolute;inset:-5%;background:url(img/loja.webp) center/cover;opacity:.3;filter:grayscale(.3) blur(4px);will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ff6e0a33,#000 70%)}
 .hero>div{position:relative;z-index:2;max-width:900px}
-.logo{width:min(78vw,430px);animation:spin-in 1.4s cubic-bezier(.2,.8,.2,1) both,float 6s ease-in-out 1.4s infinite}
+.logo{width:min(78vw,430px);height:auto;animation:spin-in 1.4s cubic-bezier(.2,.8,.2,1) both,float 6s ease-in-out 1.4s infinite}
 @keyframes spin-in{from{opacity:0;transform:scale(.6) rotate(-40deg)}to{opacity:1;transform:none}}
 @keyframes float{50%{transform:translateY(-10px)}}
 h1{font-size:clamp(30px,6vw,64px);line-height:1.05;margin:26px 0 14px;letter-spacing:-.02em}
