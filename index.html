@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bicicletaria Carioca | Mobilidade elétrica no Rio</title>
+<meta name="description" content="Bicicletaria Carioca: oficina, bike elétrica e acessórios. Demonstração de site.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Bicicletaria Carioca"><meta property="og:image" content="img/og.jpg"><meta property="og:type" content="website">
+<style>
+:root{--o:#ff6e0a;--k:#0b0b0b;--k2:#161616}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--k);color:#fff;font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:linear-gradient(#000c,#0000)}
+header img{height:54px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--o);color:#111;font-weight:800;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:15px}
+.btn svg{width:20px;height:20px;fill:#111}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:120px 20px 60px;overflow:hidden;background:#000}
+.hero .bg{position:absolute;inset:-5%;background:url(img/loja.webp) center/cover;opacity:.3;filter:grayscale(.3) blur(4px);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ff6e0a33,#000 70%)}
+.hero>div{position:relative;z-index:2;max-width:900px}
+.logo{width:min(78vw,430px);animation:spin-in 1.4s cubic-bezier(.2,.8,.2,1) both,float 6s ease-in-out 1.4s infinite}
+@keyframes spin-in{from{opacity:0;transform:scale(.6) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(30px,6vw,64px);line-height:1.05;margin:26px 0 14px;letter-spacing:-.02em}
+h1 em{color:var(--o);font-style:normal}
+.sub{color:#ddd;font-size:clamp(16px,2.4vw,21px);margin-bottom:28px}
+.lines{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(100deg,transparent 0 80px,#ff6e0a14 80px 82px);animation:slide 8s linear infinite}
+@keyframes slide{to{background-position:164px 0}}
+/* ride */
+.ride{height:320vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#0b0b0b,#2a1204 70%,#0b0b0b)}
+.stick h2{position:absolute;top:12vh;left:0;right:0;text-align:center;font-size:clamp(26px,5vw,52px);padding:0 20px}
+.stick h2 span{color:var(--o)}
+.road{position:absolute;left:0;right:0;bottom:14vh;height:3px;background:repeating-linear-gradient(90deg,var(--o) 0 40px,transparent 40px 80px);opacity:.6}
+.bike{position:absolute;bottom:14vh;left:0;width:min(86vw,780px);will-change:transform}
+.bike img{width:100%;display:block;filter:drop-shadow(0 30px 30px #000)}
+.cap{position:absolute;bottom:4vh;left:0;right:0;text-align:center;color:#ccc;font-size:15px;padding:0 20px}
+section{padding:90px 20px}
+.wrap{max-width:1100px;margin:auto}
+h3{font-size:clamp(26px,4.5vw,44px);margin-bottom:12px}
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:34px}
+.card{background:var(--k2);border:1px solid #2b2b2b;border-radius:22px;overflow:hidden;opacity:0;transform:translateY(40px);transition:.8s}
+.card.in{opacity:1;transform:none}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#000;touch-action:pan-y}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.05)}
+.card div.t{padding:20px}
+.card h4{font-size:22px;margin-bottom:6px}
+.card p{color:#bbb;font-size:15px;margin-bottom:16px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center}
+.about img{width:100%;border-radius:22px;max-height:560px;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{border:1px solid var(--o);color:var(--o);padding:8px 14px;border-radius:999px;font-size:14px}
+.cta{background:var(--o);color:#111;text-align:center}
+.cta .btn{background:#111;color:#fff}.cta .btn svg{fill:#fff}
+footer{padding:36px 20px 110px;text-align:center;color:#999;font-size:14px}
+footer .soc{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
+footer .soc a svg{width:30px;height:30px;fill:var(--o)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #000a}
+.fab svg{width:34px;height:34px;fill:#fff}
+#lgpd{position:fixed;left:12px;right:84px;bottom:12px;z-index:40;background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#lgpd button{border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+#lgpd .a{background:var(--o)}#lgpd .r{background:#333;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ride{height:auto}.stick{position:static;height:auto;padding:80px 0}.bike{position:relative;transform:none!important;margin:40px auto 0;bottom:auto}.road{display:none}}
+.bike svg.sp{width:100%;display:block;filter:drop-shadow(0 30px 30px #000)}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="wa" viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10 10 0 0 1-1.600-5.500C5.400 9.800 10.100 5.300 16 5.300s10.600 4.500 10.600 10.200S21.900 25.800 16 25.800zm5.800-7.500c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.8.600-.1 1.900-.8 2.100-1.500.3-.7.300-1.400.2-1.500s-.3-.2-.6-.4z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.200c3.200 0 3.600 0 4.800.1 3.300.1 4.800 1.700 4.900 4.900.1 1.300.1 1.600.1 4.800s0 3.600-.1 4.800c-.1 3.200-1.700 4.800-4.900 4.900-1.300.1-1.600.1-4.800.1s-3.600 0-4.800-.1c-3.300-.1-4.800-1.700-4.900-4.900C2.200 15.600 2.200 15.200 2.200 12s0-3.600.1-4.800C2.400 3.900 4 2.400 7.200 2.300 8.400 2.200 8.800 2.200 12 2.200zM12 0C8.700 0 8.300 0 7.100.1 2.700.3.300 2.700.1 7.100 0 8.300 0 8.700 0 12s0 3.700.1 4.900c.2 4.400 2.600 6.800 7 7C8.300 24 8.700 24 12 24s3.700 0 4.900-.1c4.400-.2 6.800-2.600 7-7 .1-1.200.1-1.600.1-4.900s0-3.700-.1-4.900c-.2-4.400-2.600-6.800-7-7C15.700 0 15.300 0 12 0zm0 5.800a6.200 6.200 0 1 0 0 12.400 6.200 6.200 0 0 0 0-12.400zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.400-11.800a1.400 1.400 0 1 0 0 2.900 1.400 1.400 0 0 0 0-2.900z"/></symbol></defs></svg>
+<header><img src="img/logo.png" alt="Bicicletaria Carioca"><a class="btn" href="https://wa.me/5521975076754?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bicicletaria%20Carioca." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a></header>
+
+<div class="hero"><div class="bg" id="hbg"></div><div class="lines"></div>
+<div><img class="logo" src="img/logo.png" alt="Logo Bicicletaria Carioca">
+<h1>Oficina, café e <em>mobilidade elétrica</em> no coração do Rio</h1>
+<p class="sub">Venha fazer o test ride e descobrir qual elétrica combina com a sua rotina.</p>
+<a class="btn" href="https://wa.me/5521975076754?text=Ol%C3%A1!%20Quero%20fazer%20um%20test%20ride." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a></div></div>
+
+<div class="ride" id="ride"><div class="stick">
+<h2>Role pela cidade. <span>Sem engarrafamento.</span></h2>
+<div class="road"></div>
+<div class="bike" id="bike"><svg class="sp" viewBox="0 0 1400 1050" role="img" aria-label="ELIX preta, bike eletrica estilo scooter"><defs><filter id="elixb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter><mask id="elixm0" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1050"><g filter="url(#elixb)"><circle cx="296" cy="737" r="103" fill="#fff"/><g fill="#000"><polygon points="260,630 352,630 352,715 322,715"/><polygon points="372,665 420,665 420,765 372,765"/><polygon points="240,820 278,820 278,860 240,860"/></g></g></mask><mask id="elixm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1050"><g filter="url(#elixb)"><circle cx="1113" cy="771" r="98" fill="#fff"/><g fill="#000"><polygon points="1060,650 1100,650 1108,780 1076,780"/></g></g></mask></defs><image href="img/elix.webp" width="1400" height="1050"/><g mask="url(#elixm0)"><g class="wh" data-c="296 737" data-d="1"><image href="img/elix.webp" width="1400" height="1050"/></g></g><g mask="url(#elixm1)"><g class="wh" data-c="1113 771" data-d="1"><image href="img/elix.webp" width="1400" height="1050"/></g></g></svg></div>
+<div class="cap">Role a página para ver a ELIX andar</div></div></div>
+
+<div class="ride" id="ride2"><div class="stick">
+<h2>E se o caminho <span>for de terra?</span></h2>
+<div class="road"></div>
+<div class="bike" id="bike2"><svg class="sp" viewBox="0 0 1400 1050" role="img" aria-label="Bike eletrica fat bike branca"><defs><filter id="fatb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter><mask id="fatm0" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1050"><g filter="url(#fatb)"><circle cx="290" cy="667" r="188" fill="#fff"/><g fill="#000"><polygon points="420,400 470,420 330,690 270,690"/><polygon points="305,665 350,665 350,715 305,715"/></g></g></mask><mask id="fatm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1050"><g filter="url(#fatb)"><circle cx="1107" cy="693" r="193" fill="#fff"/><g fill="#000"><polygon points="870,520 900,500 1110,700 1090,725"/><polygon points="800,685 1110,685 1110,705 800,705"/><polygon points="990,725 1008,735 930,945 910,940"/></g></g></mask></defs><image href="img/fat.webp" width="1400" height="1050"/><g mask="url(#fatm0)"><g class="wh" data-c="290 667" data-d="-1"><image href="img/fat.webp" width="1400" height="1050"/></g></g><g mask="url(#fatm1)"><g class="wh" data-c="1107 693" data-d="-1"><image href="img/fat.webp" width="1400" height="1050"/></g></g></svg></div>
+<div class="cap">Role a página para ver a fat bike rodar</div></div></div>
+
+<section><div class="wrap"><h3>Nossos modelos</h3><p style="color:#bbb">Alguns dos modelos que passam pela loja. Consulte disponibilidade e cores pelo WhatsApp.</p>
+<div class="cat">
+<div class="card"><div class="ph"><img loading="lazy" src="img/elix.webp" alt="ELIX"></div><div class="t"><h4>ELIX</h4><p>Elétrica estilo scooter, com cesta frontal e banco duplo.</p><a class="btn" href="https://wa.me/5521975076754?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20ELIX." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar</a></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="img/fat.webp" alt="Bike elétrica fat bike branca"></div><div class="t"><h4>Fat bike elétrica</h4><p>Pneus largos para encarar qualquer piso. Consulte o modelo disponível.</p><a class="btn" href="https://wa.me/5521975076754?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20fat%20bike%20el%C3%A9trica." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar</a></div></div>
+</div></div></section>
+
+<section style="background:var(--k2)"><div class="wrap about"><img loading="lazy" src="img/loja.webp" alt="Fachada da Bicicletaria Carioca com ELIX na calçada"><div><h3>Oficina, bike elétrica e acessórios</h3><p style="color:#ccc;line-height:1.6">Revisão completa, test ride e atendimento de gente que entende de pedal. A loja reúne bicicletas, elétricas e uma oficina que cuida da sua bike como se fosse nossa.</p><div class="chips"><span>Oficina</span><span>Bike elétrica</span><span>Acessórios</span><span>Test ride</span></div></div></div></section>
+
+<section class="cta"><div class="wrap"><h3>Bora pedalar?</h3><p style="margin-bottom:22px">Fale com a equipe e agende seu test ride.</p><a class="btn" href="https://wa.me/5521975076754?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bicicletaria%20Carioca." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a></div></section>
+
+<footer><div class="soc"><a href="https://wa.me/5521975076754" aria-label="WhatsApp" target="_blank" rel="noopener"><svg><use href="#wa"/></svg></a><a href="https://www.instagram.com/bicicletariacarioca/" aria-label="Instagram" target="_blank" rel="noopener"><svg><use href="#ig"/></svg></a></div>Demo feita pela Próxima IA</footer>
+<a class="fab" href="https://wa.me/5521975076754" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<div id="lgpd" hidden><span>Usamos cookies para melhorar sua experiência. Você aceita?</span><button class="a">Aceitar</button><button class="r">Recusar</button></div>
+<script>
+const b=document.getElementById('bike'),r=document.getElementById('ride'),bg=document.getElementById('hbg');
+function f(){const s=scrollY,rt=r.offsetTop,h=r.offsetHeight-innerHeight;let p=Math.min(1,Math.max(0,(s-rt)/h));
+b.style.transform=`translateX(${-b.offsetWidth+p*(innerWidth+b.offsetWidth)}px)`;bg.style.transform=`translateY(${s*.15}px) scale(1.05)`}
+const b2=document.getElementById('bike2'),r2=document.getElementById('ride2');
+function g(){const s=scrollY,h=r2.offsetHeight-innerHeight;let p=Math.min(1,Math.max(0,(s-r2.offsetTop)/h));b2.style.transform=`translateX(${innerWidth-p*(innerWidth+b2.offsetWidth)}px)`}
+addEventListener('scroll',f,{passive:true});addEventListener('scroll',g,{passive:true});addEventListener('resize',f);addEventListener('resize',g);f();g();
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});document.querySelectorAll('.card').forEach(c=>io.observe(c));
+const L=document.getElementById('lgpd');if(!localStorage.getItem('ck'))L.hidden=false;L.querySelectorAll('button').forEach(x=>x.onclick=()=>{localStorage.setItem('ck',x.className);L.hidden=true});
+
+(function(){var w=[].slice.call(document.querySelectorAll('.wh')),t=0;if(!w.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function u(){t=0;var a=scrollY*.55;w.forEach(function(g){var c=g.getAttribute('data-c');g.setAttribute('transform','rotate('+(a*g.getAttribute('data-d'))+' '+c+')')})}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u()})();
+</script></body></html>
